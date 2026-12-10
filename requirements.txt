@@ -1,5 +1,10 @@
-steelseries-sonar-py>=1.2.0
-requests>=2.31.0
-python-dotenv>=1.0.0
-pystray>=0.19.0
-Pillow>=10.0.0
+# Exact versions this app is built and tested with
+steelseries-sonar-py==1.2.0
+requests==2.34.2
+urllib3==2.7.0
+certifi==2026.7.22
+charset-normalizer==3.5.1
+idna==3.19
+pystray==0.19.5
+six==1.17.0
+Pillow==12.3.0
