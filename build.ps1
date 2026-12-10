@@ -24,6 +24,7 @@ pyinstaller `
     --noconfirm `
     --noconsole `
     --name SonarUpdater `
+    --icon "assets\icon.ico" `
     --add-data "game_profiles.json;." `
     --hidden-import "pystray._win32" `
     --collect-submodules "steelseries_sonar_py" `

@@ -17,9 +17,9 @@ _COLORS = {
 }
 
 
-def _icon_image(state: str) -> Image.Image:
+def _icon_image(state: str, size: int = 64) -> Image.Image:
     """White headphones on a rounded tile coloured by state (reads on light and dark taskbars)."""
-    scale, size = 4, 64            # draw at 4x, then downsample for smooth edges
+    scale = 4                      # draw at 4x, then downsample for smooth edges
     s = size * scale
     img = Image.new("RGBA", (s, s), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
@@ -28,11 +28,11 @@ def _icon_image(state: str) -> Image.Image:
     white = (255, 255, 255, 255)
     # headband
     d.arc([14 * u, 12 * u, 50 * u, 48 * u], start=180, end=360, fill=white, width=int(4.5 * u))
-    d.line([14 * u, 30 * u, 14 * u, 38 * u], fill=white, width=int(4.5 * u))
-    d.line([50 * u, 30 * u, 50 * u, 38 * u], fill=white, width=int(4.5 * u))
+    d.line([16.25 * u, 30 * u, 16.25 * u, 38 * u], fill=white, width=int(4.5 * u))
+    d.line([47.75 * u, 30 * u, 47.75 * u, 38 * u], fill=white, width=int(4.5 * u))
     # ear cups
-    d.rounded_rectangle([10 * u, 33 * u, 21 * u, 51 * u], radius=4 * u, fill=white)
-    d.rounded_rectangle([43 * u, 33 * u, 54 * u, 51 * u], radius=4 * u, fill=white)
+    d.rounded_rectangle([10.75 * u, 33 * u, 21.75 * u, 51 * u], radius=4 * u, fill=white)
+    d.rounded_rectangle([42.25 * u, 33 * u, 53.25 * u, 51 * u], radius=4 * u, fill=white)
     return img.resize((size, size), Image.LANCZOS)
 
 
