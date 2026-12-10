@@ -1,10 +1,10 @@
 # Exact versions this app is built and tested with
 steelseries-sonar-py==1.2.0
 requests==2.34.2
-urllib3==2.7.0
-certifi==2026.7.22
+urllib3==2.8.0
+certifi==2026.10.18
 charset-normalizer==3.5.1
 idna==3.19
 pystray==0.19.5
 six==1.17.0
-Pillow==12.3.0
+Pillow==13.0.0
