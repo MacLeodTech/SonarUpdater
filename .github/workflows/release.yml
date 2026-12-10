@@ -1,0 +1,43 @@
+name: Release
+
+# Push a tag like v1.1.0 to build the exe on a clean runner and publish it.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write        # create the release
+  id-token: write        # build provenance attestation
+  attestations: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt pytest
+      - name: Tests
+        run: python -m pytest -q
+      - name: Build exe
+        run: ./build.ps1
+      - name: Checksum
+        shell: pwsh
+        run: |
+          $hash = (Get-FileHash dist/SonarUpdater.exe -Algorithm SHA256).Hash.ToLower()
+          "$hash *SonarUpdater.exe" | Out-File dist/SonarUpdater.exe.sha256 -Encoding ascii
+          "SHA-256: ``$hash``" | Out-File notes-extra.md -Encoding utf8
+      - uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: dist/SonarUpdater.exe
+      - name: Publish release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ github.ref_name }}" dist/SonarUpdater.exe dist/SonarUpdater.exe.sha256 `
+            --title "SonarUpdater ${{ github.ref_name }}" --generate-notes `
+            --notes-file notes-extra.md

@@ -15,7 +15,7 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
 Write-Host "Installing / verifying PyInstaller..." -ForegroundColor Cyan
-pip install pyinstaller -q
+pip install "pyinstaller==6.22.3" -q
 
 Write-Host "`nBuilding SonarUpdater.exe..." -ForegroundColor Cyan
 pyinstaller `
